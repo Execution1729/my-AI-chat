@@ -18,3 +18,14 @@ def get_db_connection():
         port=DB_PORT
     )
 
+import httpx
+
+client = OpenAI(
+    api_key = ZHIPU_API_KEY,
+    base_url = ZHIPU_BASE_URL,
+    http_client=httpx.Client(
+        timeout=httpx.Timeout(30.0, connect=10.0), # 连接等10秒，总等30秒
+        limits=httpx.Limits(max_keepalive_connections=5, max_connections=10),
+    ),
+    max_retries=2 # 失败自动重试2次
+)

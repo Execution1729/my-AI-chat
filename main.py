@@ -3,7 +3,6 @@ import config  # 解耦
 import llm
 import db
 from datetime import datetime, timezone, timedelta
-import data_visible.data_app as data_app
 import pandas as pd
 import plotly.express as px
 
